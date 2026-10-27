@@ -4,6 +4,7 @@ import { errorHandler, notFound } from "./middleware/errorHandler";
 import { requestLogger } from "./middleware/requestLogger";
 import budgetsRoutes from "./routes/budgets.routes";
 import expensesRouter from "./routes/expenses.routes";
+import statsRoutes from "./routes/stats.routes";
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.get("/health", (_req, res) => {
 
 app.use("/expenses", expensesRouter);
 app.use("/budgets", budgetsRoutes);
+app.use("/stats", statsRoutes); 
 
 app.use(notFound);
 app.use(errorHandler);
